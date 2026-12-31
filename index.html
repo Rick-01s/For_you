@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year, My Love 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush-50: #fff7f9;
+      --blush-100: #fce9ef;
+      --blush-200: #f6cedb;
+      --blush-300: #ebaec2;
+      --blush-400: #d98aa4;
+      --cream-card: #fffcf8;
+      --rose-deep: #6b3346;
+      --rose-ink: #4a2331;
+      --rose-muted: #8c5a6b;
+      --gold-light: #f6df9e;
+      --gold-mid: #d6a954;
+      --gold-dark: #a67827;
+      --shadow-soft: 0 20px 50px rgba(107, 51, 70, 0.14);
+      --shadow-gold: 0 0 28px rgba(214, 169, 84, 0.58);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--rose-ink);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.88) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(246, 206, 219, 0.72) 0%, transparent 50%),
+        linear-gradient(145deg, #fff4f8 0%, #fdf3eb 48%, #f8d8e4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(217, 138, 164, 0.35));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-110vh) translateX(28px) scale(1.15) rotate(22deg); opacity: 0; }
+    }
+
+    /* =========================================
+       FULL-SCREEN SPECIAL TRANSITION OVERLAY
+       (BIG HEART / BIG KISS / HAND HOLDING)
+       ========================================= */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 240, 246, 0.94) 0%, rgba(246, 206, 219, 0.88) 100%);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .transition-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .trans-item {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .trans-item.active {
+      display: flex;
+    }
+
+    .trans-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(28px, 7vw, 40px);
+      color: #a6375d;
+      text-shadow: 0 4px 16px rgba(214, 169, 84, 0.35);
+      opacity: 0;
+      animation: fadeCaption 1.25s ease forwards;
+    }
+
+    @keyframes fadeCaption {
+      0% { opacity: 0; transform: translateY(12px); }
+      30% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* Big Heart animation */
+    .big-heart-visual {
+      font-size: 130px;
+      line-height: 1;
+      filter: drop-shadow(0 14px 36px rgba(227, 68, 120, 0.45));
+      animation: bigHeartBeat 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bigHeartBeat {
+      0% { transform: scale(0.15); opacity: 0; }
+      30% { transform: scale(1.25); opacity: 1; }
+      48% { transform: scale(0.95); opacity: 1; }
+      68% { transform: scale(1.38); opacity: 1; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Big Kiss animation */
+    .big-kiss-visual {
+      font-size: 135px;
+      line-height: 1;
+      filter: drop-shadow(0 14px 34px rgba(199, 44, 92, 0.42));
+      animation: bigKissStamp 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bigKissStamp {
+      0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      32% { transform: scale(1.05) rotate(-6deg); opacity: 1; }
+      45% { transform: scale(1.18) rotate(5deg); opacity: 1; }
+      72% { transform: scale(1.1) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1.45) rotate(6deg); opacity: 0; }
+    }
+
+    /* Hand Holding animation */
+    .hands-stage {
+      position: relative;
+      width: 260px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hand-left {
+      position: absolute;
+      left: -30px;
+      font-size: 86px;
+      animation: slideHandLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hand-right {
+      position: absolute;
+      right: -30px;
+      font-size: 86px;
+      animation: slideHandRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hands-clasp {
+      font-size: 112px;
+      opacity: 0;
+      filter: drop-shadow(0 12px 28px rgba(214, 169, 84, 0.5));
+      animation: claspPop 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hands-heart {
+      position: absolute;
+      top: -12px;
+      font-size: 44px;
+      opacity: 0;
+      animation: handsHeartRise 1.35s ease forwards;
+    }
+
+    @keyframes slideHandLeft {
+      0% { transform: translateX(-60px) rotate(-12deg); opacity: 0; }
+      30% { transform: translateX(65px) rotate(6deg); opacity: 1; }
+      45% { transform: translateX(85px) scale(0.8); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes slideHandRight {
+      0% { transform: translateX(60px) rotate(12deg); opacity: 0; }
+      30% { transform: translateX(-65px) rotate(-6deg); opacity: 1; }
+      45% { transform: translateX(-85px) scale(0.8); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes claspPop {
+      0%, 34% { transform: scale(0.4); opacity: 0; }
+      54% { transform: scale(1.22); opacity: 1; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    @keyframes handsHeartRise {
+      0%, 42% { transform: translateY(18px) scale(0.4); opacity: 0; }
+      68% { transform: translateY(-10px) scale(1.15); opacity: 1; }
+      100% { transform: translateY(-30px) scale(1.25); opacity: 0; }
+    }
+
+    /* Music toggle button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      border: 1.5px solid rgba(214, 169, 84, 0.55);
+      background: rgba(255, 252, 248, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--rose-deep);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(107, 51, 70, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .music-btn:hover { transform: scale(1.05); }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .music-bars span {
+      width: 2.5px;
+      background: #c85c7f;
+      border-radius: 2px;
+      height: 4px;
+    }
+
+    .music-btn.playing .music-bars span:nth-child(1) { animation: eq 0.65s ease-in-out infinite alternate; }
+    .music-btn.playing .music-bars span:nth-child(2) { animation: eq 0.48s ease-in-out infinite alternate 0.15s; }
+    .music-btn.playing .music-bars span:nth-child(3) { animation: eq 0.72s ease-in-out infinite alternate 0.28s; }
+
+    @keyframes eq {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    /* Top progress hearts */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .layer-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--rose-deep);
+      background: rgba(255, 252, 248, 0.84);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 169, 84, 0.4);
+      box-shadow: 0 4px 14px rgba(107, 51, 70, 0.06);
+      white-space: nowrap;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .dot {
+      font-size: 10px;
+      opacity: 0.26;
+      transform: scale(0.88);
+      transition: all 0.4s ease;
+    }
+
+    .dot.done { opacity: 0.85; transform: scale(1); }
+    .dot.active {
+      opacity: 1;
+      transform: scale(1.3);
+      filter: drop-shadow(0 0 6px rgba(217, 100, 140, 0.65));
+    }
+
+    /* Teasing hint toast */
+    .nudge-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(74, 35, 49, 0.94);
+      color: #fffaf4;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 223, 158, 0.55);
+      box-shadow: 0 10px 28px rgba(74, 35, 49, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 95;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nudge-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Main stage container */
+    .stage-wrap {
+      position: relative;
+      width: min(540px, 92vw);
+      min-height: 575px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 60px 0 32px;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      opacity: 0;
+      transform: scale(0.9) translateY(22px);
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 58px 8px 24px;
+    }
+
+    .stage.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .stage.exiting {
+      opacity: 0;
+      transform: scale(1.07) translateY(-16px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(23px, 5.2vw, 29px);
+      color: #b55876;
+      margin: 0;
+      text-align: center;
+    }
+
+    .headline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 7vw, 42px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--rose-ink);
+      margin: 0;
+      text-align: center;
+    }
+
+    .subcopy {
+      font-size: clamp(13.5px, 3.4vw, 15px);
+      line-height: 1.55;
+      color: var(--rose-muted);
+      text-align: center;
+      max-width: 395px;
+      margin: 0;
+    }
+
+    /* Message Card */
+    .note-card {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(255, 246, 249, 0.96) 100%);
+      border: 1.5px solid rgba(214, 169, 84, 0.55);
+      border-radius: 24px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 5px rgba(252, 233, 239, 0.45);
+      position: relative;
+      text-align: center;
+      animation: cardBreath 4.5s ease-in-out infinite;
+    }
+
+    @keyframes cardBreath {
+      0%, 100% { box-shadow: var(--shadow-soft), inset 0 0 0 5px rgba(252, 233, 239, 0.45); }
+      50% { box-shadow: 0 22px 54px rgba(180, 86, 116, 0.19), inset 0 0 0 5px rgba(252, 233, 239, 0.65); }
+    }
+
+    .note-card::before {
+      content: "💖";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cream-card);
+      padding: 0 10px;
+      font-size: 16px;
+      border-radius: 999px;
+    }
+
+    .note-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(23px, 5.5vw, 29px);
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin: 0 0 8px;
+    }
+
+    .note-tease {
+      font-size: clamp(14.5px, 3.6vw, 16px);
+      line-height: 1.58;
+      color: var(--rose-ink);
+      margin: 0 0 9px;
+      font-weight: 500;
+    }
+
+    .note-sweet {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(17.5px, 4.3vw, 20px);
+      line-height: 1.46;
+      color: #8f435d;
+      margin: 0;
+    }
+
+    /* Choice Buttons (Subscription + Cheeky Gift) */
+    .choice-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(214, 169, 84, 0.45);
+    }
+
+    .choice-prompt {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin: 0 0 12px;
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 46px;
+    }
+
+    .choice-btn {
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .choice-yes {
+      background: linear-gradient(135deg, #e0769a, #b8426a);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(184, 66, 106, 0.34);
+    }
+
+    .choice-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 10px 26px rgba(184, 66, 106, 0.45);
+    }
+
+    .choice-no {
+      background: #fff5f8;
+      color: #8c4a60;
+      border: 1.5px solid rgba(184, 66, 106, 0.35);
+      box-shadow: 0 4px 12px rgba(107, 51, 70, 0.08);
+    }
+
+    .choice-no.runaway {
+      position: fixed;
+      z-index: 78;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s ease;
+    }
+
+    .choice-accepted {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #b8426a;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .choice-accepted.show { display: block; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Interactive Hotspot styling */
+    .hotspot-btn {
+      position: relative;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      outline: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hotspot-btn:hover { transform: scale(1.07); }
+    .hotspot-btn:active { transform: scale(0.93); }
+
+    .pulse-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 999px;
+      border: 2px solid rgba(214, 169, 84, 0.8);
+      animation: pulseRing 2s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.86); opacity: 0.92; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    .hotspot-btn.hint-shake {
+      animation: wiggleHint 0.5s ease;
+    }
+
+    @keyframes wiggleHint {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.16) rotate(-9deg); }
+      45% { transform: scale(1.16) rotate(9deg); }
+      70% { transform: scale(1.08) rotate(-5deg); }
+    }
+
+    .tap-instruction {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #a65571;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .tap-counter-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b8426a;
+      background: #fff3f7;
+      border: 1px solid rgba(217, 138, 164, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.25s ease;
+    }
+
+    .tap-counter-badge.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Envelope container hidden until "Yes" is clicked on Stage 1 */
+    .envelope-reveal-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(16px) scale(0.92);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .envelope-reveal-zone.unlocked {
+      max-height: 230px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      overflow: visible;
+    }
+
+    /* =========================================
+       STAGE 0: WRAPPED BLUSH GIFT BOX + GOLD BOW
+       ========================================= */
+    .gift-scene {
+      position: relative;
+      width: 230px;
+      height: 215px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 4px 0;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .gift-shadow {
+      position: absolute;
+      bottom: -8px;
+      width: 206px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(107, 51, 70, 0.22) 0%, transparent 72%);
+    }
+
+    .gift-base {
+      position: relative;
+      width: 194px;
+      height: 140px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f9d8e3 0%, #efb8ca 55%, #e29eb5 100%);
+      box-shadow: inset 0 -10px 22px rgba(130, 56, 82, 0.16), 0 16px 32px rgba(107, 51, 70, 0.18);
+      overflow: hidden;
+    }
+
+    .gift-base::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      background: linear-gradient(90deg, #b98934, #f5dd99 45%, #d6a64c 72%, #a87928);
+      transition: transform 0.6s ease, opacity 0.5s ease;
+    }
+
+    .gift-base::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      transform: translateY(-50%);
+      height: 28px;
+      background: linear-gradient(180deg, #c7973e, #f7e2a4 45%, #d3a349 78%, #a67827);
+      transition: transform 0.6s ease, opacity 0.5s ease;
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 32px;
+      width: 210px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fde3ec 0%, #f3c1d2 60%, #e5a4ba 100%);
+      box-shadow: 0 10px 20px rgba(107, 51, 70, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.7);
+      z-index: 3;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      background: linear-gradient(90deg, #b98934, #f7e2a4 45%, #d6a64c 72%, #a87928);
+    }
+
+    .bow-hotspot {
+      position: absolute;
+      top: -8px; left: 50%;
+      transform: translateX(-50%);
+      width: 112px; height: 74px;
+      z-index: 6;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .bow-hotspot:hover { transform: translateX(-50%) scale(1.09); }
+    .bow-hotspot.hint-shake { animation: bowWiggle 0.55s ease; }
+
+    @keyframes bowWiggle {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+      25% { transform: translateX(-50%) scale(1.15) rotate(-8deg); }
+      55% { transform: translateX(-50%) scale(1.15) rotate(8deg); }
+      80% { transform: translateX(-50%) scale(1.08) rotate(-4deg); }
+    }
+
+    .gift-scene.unwrapping { animation: none; }
+    .gift-scene.unwrapping .bow-hotspot { transform: translateX(-50%) translateY(-44px) scale(1.28) rotate(14deg); opacity: 0; transition: all 0.5s ease; }
+    .gift-scene.unwrapping .gift-lid { transform: translateY(-66px) rotate(-11deg); opacity: 0; }
+    .gift-scene.unwrapping .gift-base::before { transform: translateX(-50%) scaleY(0); opacity: 0; }
+    .gift-scene.unwrapping .gift-base::after { transform: translateY(-50%) scaleX(0); opacity: 0; }
+
+    /* =========================================
+       STAGE 1: CREAM ENVELOPE + SEAL
+       ========================================= */
+    .envelope-wrap { position: relative; width: 236px; height: 142px; perspective: 700px; }
+    .envelope-body {
+      position: relative; width: 100%; height: 100%; border-radius: 14px;
+      background: linear-gradient(155deg, #fffdf7 0%, #f7ebd9 100%);
+      border: 1.5px solid rgba(214, 169, 84, 0.55);
+      box-shadow: 0 14px 30px rgba(107, 51, 70, 0.14);
+      overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 82px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f1e0c8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .envelope-wrap.opening .envelope-flap { transform: rotateX(175deg); }
+    .envelope-peek-letter {
+      position: absolute; left: 18px; right: 18px; bottom: 12px; height: 86px;
+      background: #fff; border: 1px solid rgba(214, 169, 84, 0.45); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Dancing Script', cursive; font-size: 20px; color: #b5657d;
+      transform: translateY(20px); transition: transform 0.65s ease 0.12s; z-index: 2;
+    }
+    .envelope-wrap.opening .envelope-peek-letter { transform: translateY(-48px); }
+    .wax-seal-btn {
+      position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fae6a8 0%, #d4a147 55%, #9a6c1e 100%);
+      box-shadow: 0 6px 16px rgba(126, 86, 20, 0.38);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 6; font-size: 22px;
+    }
+    .wax-seal-btn:hover { transform: translateX(-50%) scale(1.1); }
+    .wax-seal-btn.hint-shake { animation: bowWiggle 0.55s ease; }
+    .envelope-wrap.opening .wax-seal-btn { transform: translateX(-50%) scale(1.4); opacity: 0; transition: all 0.35s ease; }
+
+    /* =========================================
+       STAGE 2: KEEPSAKE BOX + CLASP
+       ========================================= */
+    .keepsake-wrap { position: relative; width: 236px; height: 146px; margin-top: 4px; perspective: 750px; animation: gentleFloat 3.6s ease-in-out infinite; }
+    .keepsake-base {
+      position: absolute; bottom: 0; left: 8px; right: 8px; height: 86px;
+      border-radius: 10px 10px 16px 16px;
+      background: linear-gradient(145deg, #e7a7b8 0%, #c97d93 65%, #a95d74 100%);
+      border: 2px solid #e6c185; box-shadow: 0 16px 32px rgba(107, 51, 70, 0.22);
+    }
+    .keepsake-lid {
+      position: absolute; top: 16px; left: 2px; right: 2px; height: 52px;
+      border-radius: 16px 16px 6px 6px;
+      background: linear-gradient(145deg, #f5c9d6 0%, #de99ae 65%, #c57890 100%);
+      border: 2px solid #f0d399; transform-origin: top center;
+      transition: transform 0.7s ease, opacity 0.55s ease; z-index: 4;
+    }
+    .keepsake-wrap.opening { animation: none; }
+    .keepsake-wrap.opening .keepsake-lid { transform: translateY(-40px) rotateX(65deg); opacity: 0; }
+    .clasp-btn {
+      position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+      width: 56px; height: 44px; border-radius: 14px;
+      background: linear-gradient(160deg, #fae7ab 0%, #d4a34b 55%, #9f7021 100%);
+      border: 2px solid #fff4d2; box-shadow: 0 6px 16px rgba(126, 86, 20, 0.42);
+      display: flex; align-items: center; justify-content: center; z-index: 7; font-size: 19px;
+    }
+    .clasp-btn:hover { transform: translateX(-50%) scale(1.1); }
+    .clasp-btn.hint-shake { animation: bowWiggle 0.55s ease; }
+    .keepsake-wrap.opening .clasp-btn { transform: translateX(-50%) scale(1.35); opacity: 0; transition: all 0.35s ease; }
+
+    /* =========================================
+       STAGE 3: GOLDEN NOTE + FUNNY >5 TAPS HEART
+       ========================================= */
+    .gold-note-wrap { position: relative; width: 224px; height: 132px; margin-top: 2px; perspective: 750px; animation: gentleFloat 3.5s ease-in-out infinite; }
+    .gold-note-body {
+      position: relative; width: 100%; height: 100%; border-radius: 14px;
+      background: linear-gradient(135deg, #fbf0cb 0%, #e7c272 48%, #f8e4a6 100%);
+      border: 1.5px solid #c7963c;
+      box-shadow: 0 16px 32px rgba(145, 102, 26, 0.24), inset 0 0 18px rgba(255, 252, 238, 0.65);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.65s ease, opacity 0.55s ease;
+    }
+    .gold-note-wrap.opening { animation: none; }
+    .gold-note-wrap.opening .gold-note-body { transform: scaleX(1.24) scaleY(1.12) rotateX(18deg); opacity: 0; }
+    .heart-seal-btn {
+      position: relative; width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(145deg, #fff5f8 0%, #f5c6d6 100%);
+      border: 2px solid #c99438; box-shadow: 0 6px 18px rgba(107, 51, 70, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; z-index: 6;
+    }
+
+    /* =========================================
+       STAGE 4: TINY VELVET BOX
+       ========================================= */
+    .velvet-box-wrap { position: relative; width: 146px; height: 142px; display: flex; align-items: center; justify-content: center; margin-top: 2px; animation: gentleFloat 3s ease-in-out infinite; }
+    .velvet-halo {
+      position: absolute; width: 156px; height: 156px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 223, 158, 0.8) 0%, rgba(235, 174, 194, 0.32) 48%, transparent 72%);
+      animation: softGlow 2.2s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes softGlow { 0%, 100% { transform: scale(0.95); opacity: 0.78; } 50% { transform: scale(1.18); opacity: 1; } }
+    .velvet-btn {
+      position: relative; width: 112px; height: 108px; border-radius: 20px;
+      background: linear-gradient(145deg, #a84966 0%, #7d2f47 65%, #5b1d30 100%);
+      border: 2px solid #f0d08a; box-shadow: 0 14px 30px rgba(91, 29, 48, 0.38), var(--shadow-gold);
+      display: flex; align-items: center; justify-content: center; z-index: 5;
+    }
+    .velvet-btn::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 18px; background: linear-gradient(90deg, #b88832, #f7e3a4 50%, #a57524);
+    }
+    .velvet-btn::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+      height: 18px; background: linear-gradient(180deg, #c6963d, #f7e3a4 50%, #a57524);
+    }
+    .velvet-center-gem {
+      position: relative; z-index: 3; width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7d6, #d9a74c);
+      box-shadow: 0 0 16px rgba(255, 232, 160, 0.95);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .velvet-box-wrap.opening { animation: none; }
+    .velvet-box-wrap.opening .velvet-btn { transform: scale(1.42); opacity: 0; transition: all 0.5s ease; }
+
+    /* =========================================
+       STAGE 5 & 6: CHEEKY 🌚 PROMPT & CUTE BANANA REVEAL
+       ========================================= */
+    .moon-emoji-hero {
+      font-size: 62px;
+      line-height: 1;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: cheekyTilt 2.4s ease-in-out infinite;
+    }
+
+    @keyframes cheekyTilt {
+      0%, 100% { transform: rotate(-7deg) scale(1); }
+      50% { transform: rotate(9deg) scale(1.08); }
+    }
+
+    .mystery-open-btn {
+      width: 126px;
+      height: 118px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffe799 0%, #f0b93e 65%, #cf8f1c 100%);
+      border: 2.5px solid #fff8db;
+      box-shadow: 0 16px 34px rgba(186, 128, 22, 0.32), var(--shadow-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 40px;
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    .mystery-open-btn span.mini-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b4308;
+    }
+
+    .banana-reveal-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .banana-reveal-panel.show {
+      display: flex;
+    }
+
+    .cute-banana-svg {
+      filter: drop-shadow(0 12px 24px rgba(214, 169, 84, 0.42));
+      animation: bananaBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bananaBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .next-finale-btn {
+      border: none;
+      background: linear-gradient(135deg, #e0769a, #b8426a);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 66, 106, 0.36);
+      position: relative;
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       STAGE 7: GRAND FINALE + DANCING COUPLE + HUMAN SIGNATURE
+       ========================================= */
+    .finale-card {
+      width: 100%;
+      background: linear-gradient(165deg, rgba(255, 253, 249, 0.96) 0%, rgba(253, 238, 244, 0.96) 100%);
+      border: 2px solid rgba(214, 169, 84, 0.78);
+      border-radius: 28px;
+      padding: 20px 22px 20px;
+      box-shadow: 0 24px 60px rgba(107, 51, 70, 0.2), 0 0 44px rgba(246, 223, 158, 0.5);
+      text-align: center;
+      position: relative;
+    }
+
+    .dance-floor {
+      position: relative;
+      width: 180px;
+      height: 112px;
+      margin: 0 auto 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .dance-spotlight {
+      position: absolute;
+      bottom: 2px;
+      width: 146px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(214, 169, 84, 0.42) 0%, rgba(235, 174, 194, 0.18) 55%, transparent 75%);
+      animation: spotPulse 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes spotPulse { 0% { transform: scaleX(0.92); opacity: 0.7; } 100% { transform: scaleX(1.08); opacity: 1; } }
+
+    .dancing-couple {
+      position: relative;
+      z-index: 2;
+      transform-origin: bottom center;
+      animation: slowDance 2.6s ease-in-out infinite;
+    }
+
+    .dancing-couple.party-spin { animation: partyTwirl 0.95s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes slowDance {
+      0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(0deg) scale(1.03); }
+      50% { transform: translateY(-1px) rotate(4.5deg) scale(1); }
+      75% { transform: translateY(-7px) rotate(0deg) scale(1.04); }
+    }
+
+    @keyframes partyTwirl {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      35% { transform: translateY(-14px) scale(1.12) rotate(-10deg); }
+      70% { transform: translateY(-10px) scale(1.12) rotate(10deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .dance-note {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0;
+      animation: noteFloat 2.4s ease-in-out infinite;
+    }
+
+    .dance-note.n1 { left: 10px; top: 20px; animation-delay: 0s; }
+    .dance-note.n2 { right: 10px; top: 12px; animation-delay: 0.8s; }
+    .dance-note.n3 { left: 26px; top: 2px; animation-delay: 1.5s; }
+    .dance-note.n4 { right: 24px; top: 32px; animation-delay: 1.9s; }
+
+    @keyframes noteFloat {
+      0% { transform: translateY(10px) scale(0.75); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(-22px) scale(1.15); opacity: 0; }
+    }
+
+    .finale-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 6.8vw, 38px);
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    .finale-msg {
+      font-size: clamp(14px, 3.5vw, 15.5px);
+      line-height: 1.58;
+      color: var(--rose-ink);
+      margin: 0 0 12px;
+    }
+
+    .finale-signoff {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--rose-muted);
+      margin: 0 0 2px;
+    }
+
+    .signature-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 2px 0 12px;
+      transform: rotate(-3.5deg);
+    }
+
+    .human-signature {
+      font-family: 'Mrs Saint Delafield', 'Dancing Script', cursive;
+      font-size: clamp(48px, 10.5vw, 64px);
+      font-weight: 400;
+      color: #4d1f31;
+      line-height: 0.92;
+      padding: 0 10px;
+    }
+
+    .signature-flourish { width: 175px; height: 18px; margin-top: -6px; }
+    .signature-flourish path {
+      stroke: #7a2f4b; stroke-width: 1.7; stroke-linecap: round; fill: none;
+      stroke-dasharray: 220; stroke-dashoffset: 220;
+    }
+    .stage.active .signature-flourish path { animation: drawSign 1.4s ease-out 0.35s forwards; }
+    @keyframes drawSign { to { stroke-dashoffset: 0; } }
+
+    .finale-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .pill-btn {
+      border: 1.5px solid rgba(214, 169, 84, 0.72);
+      background: linear-gradient(135deg, #fffdf9, #fcebf0);
+      color: var(--rose-deep);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(107, 51, 70, 0.14); }
+    .pill-btn.primary { background: linear-gradient(135deg, #e0769a, #b8426a); color: #fff; border-color: transparent; }
+
+    @media (max-height: 700px) {
+      .stage-wrap { min-height: 510px; }
+      .note-card { padding: 16px 16px 14px; }
+      .gift-scene { transform: scale(0.86); }
+      .dance-floor { transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Drop any romantic MP3 named "song.mp3" in this same folder to play your own song automatically -->
+  <audio id="custom-song" src="song.mp3" loop preload="auto"></audio>
+
+  <div class="bg-hearts" id="bg-hearts"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- SPECIAL FULL-SCREEN TRANSITION OVERLAYS -->
+  <div class="transition-overlay" id="transition-overlay">
+    <!-- Big Heart -> Page 3 -->
+    <div class="trans-item" id="trans-heart">
+      <div class="big-heart-visual">💖</div>
+      <div class="trans-caption">My whole heart is yours…</div>
+    </div>
+    <!-- Big Kiss -> Page 4 -->
+    <div class="trans-item" id="trans-kiss">
+      <div class="big-kiss-visual">💋</div>
+      <div class="trans-caption">Mwah!! 😘💕</div>
+    </div>
+    <!-- Hand Holding -> Page 5 -->
+    <div class="trans-item" id="trans-hands">
+      <div class="hands-stage">
+        <span class="hand-left">🫱</span>
+        <span class="hand-right">🫲</span>
+        <span class="hands-clasp">🤝</span>
+        <span class="hands-heart">💖</span>
+      </div>
+      <div class="trans-caption">Always holding your hand… ✨</div>
+    </div>
+  </div>
+
+  <button class="music-btn" id="music-btn" aria-label="Toggle romantic music">
+    <span class="music-bars"><span></span><span></span><span></span></span>
+    <span id="music-label">Song: Off</span>
+  </button>
+
+  <div class="top-bar">
+    <div class="layer-pill" id="layer-label">🎁 For My Love 💖</div>
+    <div class="dots" id="progress-dots">
+      <span class="dot active">💖</span>
+      <span class="dot">💖</span>
+      <span class="dot">💖</span>
+      <span class="dot">💖</span>
+      <span class="dot">💖</span>
+      <span class="dot">🌚</span>
+      <span class="dot">🍌</span>
+      <span class="dot">🥳</span>
+    </div>
+  </div>
+
+  <main class="stage-wrap" id="stage-wrap">
+    <!-- PAGE 1 (index 0): COVER -->
+    <section class="stage active" data-stage="0">
+      <p class="eyebrow">For My Love — Happy New Year 🥂✨</p>
+      <h1 class="headline">A Little Gift,<br />Wrapped Just for You 🎁💖</h1>
+      <p class="subcopy">
+        Warning: contains dangerously high levels of romance, love sparks ✨, and a tiny bit of attitude 😏💕
+      </p>
+
+      <div class="gift-scene" id="gift-scene">
+        <div class="gift-shadow"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-base"></div>
+        <button class="hotspot-btn bow-hotspot" data-hotspot="0" aria-label="Tap the gold bow">
+          <span class="pulse-ring"></span>
+          <svg width="104" height="66" viewBox="0 0 104 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldBow" x1="0" y1="0" x2="104" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FCEBB6"/>
+                <stop offset="45%" stop-color="#D7A74E"/>
+                <stop offset="100%" stop-color="#9E7020"/>
+              </linearGradient>
+            </defs>
+            <path d="M52 38C36 38 14 28 16 14C18 3 38 6 52 32Z" fill="url(#goldBow)" stroke="#FFF5D4" stroke-width="1.5"/>
+            <path d="M52 38C68 38 90 28 88 14C86 3 66 6 52 32Z" fill="url(#goldBow)" stroke="#FFF5D4" stroke-width="1.5"/>
+            <path d="M48 36L28 60L39 58L52 38Z" fill="url(#goldBow)"/>
+            <path d="M56 36L76 60L65 58L52 38Z" fill="url(#goldBow)"/>
+            <circle cx="52" cy="35" r="10" fill="url(#goldBow)" stroke="#FFF5D4" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <span class="tap-instruction">✨ Tap the gold bow to open & start the music 🎵</span>
+    </section>
+
+    <!-- PAGE 2 (index 1): SUBSCRIPTION CHOICE (RUNAWAY NO!) -> BIG HEART TO PAGE 3 -->
+    <section class="stage" data-stage="1">
+      <div class="note-card">
+        <h2 class="note-title">Hey You… 😏💖</h2>
+        <p class="note-tease">
+          Let's be honest—your biggest flex from last year was having me 😌✨
+        </p>
+        <p class="note-sweet">
+          Lucky for you, I'm offering to renew my boyfriend subscription for this New Year too! 🎁💕
+        </p>
+
+        <div class="choice-box">
+          <p class="choice-prompt" id="sub-prompt">Continue my subscription for this New Year? 💍💘</p>
+          <div class="choice-row" id="sub-row">
+            <button class="choice-btn choice-yes" id="sub-yes-btn">Yes, forever! 💖</button>
+            <button class="choice-btn choice-no" id="sub-no-btn">No 🙅‍♀️</button>
+          </div>
+          <div class="choice-accepted" id="sub-accepted">
+            Smart choice!! Subscription renewed for life 🥳💍✨
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-reveal-zone" id="envelope-zone">
+        <div class="envelope-wrap" id="envelope-wrap">
+          <div class="envelope-body">
+            <div class="envelope-peek-letter">For My Love 💖</div>
+            <div class="envelope-flap"></div>
+          </div>
+          <button class="hotspot-btn wax-seal-btn" data-hotspot="1" aria-label="Tap the seal">
+            <span class="pulse-ring"></span>
+            💌
+          </button>
+        </div>
+        <span class="tap-instruction">✨ Tap the seal to open your next note 💕</span>
+      </div>
+    </section>
+
+    <!-- PAGE 3 (index 2): MY FAVORITE THIEF -> BIG KISS TO PAGE 4 -->
+    <section class="stage" data-stage="2">
+      <div class="note-card">
+        <h2 class="note-title">My Favorite Thief 🧥💘</h2>
+        <p class="note-tease">
+          You steal my heart, my peace of mind, and somehow still look ridiculously cute doing it 😘✨
+        </p>
+        <p class="note-sweet">
+          Every laugh, every late-night talk, and every quiet moment with you is still my favorite part of every day 💖
+        </p>
+      </div>
+
+      <div class="keepsake-wrap" id="keepsake-wrap">
+        <div class="keepsake-lid"></div>
+        <div class="keepsake-base"></div>
+        <button class="hotspot-btn clasp-btn" data-hotspot="2" aria-label="Tap the gold clasp">
+          <span class="pulse-ring"></span>
+          💋
+        </button>
+      </div>
+
+      <span class="tap-instruction">💖 Tap the clasp for a big surprise ✨</span>
+    </section>
+
+    <!-- PAGE 4 (index 3): NEW YEAR'S RESOLUTION + FUNNY >5 TAPS -> HAND HOLDING TO PAGE 5 -->
+    <section class="stage" data-stage="3">
+      <div class="note-card">
+        <h2 class="note-title">My New Year's Resolution 🥂💕</h2>
+        <p class="note-tease">
+          Keep annoying you, teasing you, and falling for you all over again 😜💘
+        </p>
+        <p class="note-sweet">
+          Out of everyone in this whole world, you're still the only person I want to start every single year with ✨❤️
+        </p>
+      </div>
+
+      <div class="tap-counter-badge" id="multi-tap-badge"></div>
+
+      <div class="gold-note-wrap" id="gold-note-wrap">
+        <div class="gold-note-body">
+          <button class="hotspot-btn heart-seal-btn" data-hotspot="3" id="multi-tap-btn" aria-label="Tap the glowing heart">
+            <span class="pulse-ring"></span>
+            💖
+          </button>
+        </div>
+      </div>
+
+      <span class="tap-instruction" id="multi-tap-hint">✨ Tap the glowing heart to open 💕</span>
+    </section>
+
+    <!-- PAGE 5 (index 4): ONE LITTLE PROMISE -> TO CHEEKY PAGE 6 -->
+    <section class="stage" data-stage="4">
+      <div class="note-card">
+        <h2 class="note-title">One Little Promise 🌙💖</h2>
+        <p class="note-tease">
+          I could promise you the moon this year… or I could just promise to always hold your hand, hype you up, and never let you win an argument easily 😏💕
+        </p>
+        <p class="note-sweet">
+          No matter what the New Year brings, my favorite chapter will always be the one with you in it ✨❤️
+        </p>
+      </div>
+
+      <div class="velvet-box-wrap" id="velvet-box-wrap">
+        <div class="velvet-halo"></div>
+        <button class="hotspot-btn velvet-btn" data-hotspot="4" aria-label="Tap the glowing little box">
+          <span class="pulse-ring"></span>
+          <span class="velvet-center-gem">🎁</span>
+        </button>
+      </div>
+
+      <span class="tap-instruction">🎁 Tap the glowing little box for a special secret ✨</span>
+    </section>
+
+    <!-- PAGE 6 (index 5): CHEEKY GIFT PROMPT ("do you wanna see my... 🌚") -->
+    <section class="stage" data-stage="5">
+      <div class="note-card">
+        <div class="moon-emoji-hero">🌚</div>
+        <h2 class="note-title">This is a gift for you… 🎁</h2>
+        <p class="note-tease" style="font-size: 18px; font-weight: 700; color: #7a2946;">
+          Do you wanna see my… 🌚
+        </p>
+        <p class="note-sweet">
+          Be honest now… don't be shy 😏✨
+        </p>
+
+        <div class="choice-box">
+          <div class="choice-row" id="cheeky-row">
+            <button class="choice-btn choice-yes" id="cheeky-yes-btn">Yes 👀💖</button>
+            <button class="choice-btn choice-no" id="cheeky-no-btn">No 🙈</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7 (index 6): "OH REALLY YOU CAN'T WAIT" -> OPEN -> CUTE BANANA! -->
+    <section class="stage" data-stage="6">
+      <!-- Before opening the banana -->
+      <div class="note-card" id="cant-wait-card">
+        <h2 class="note-title">Oh really? You can't wait!! 😂🌚</h2>
+        <p class="note-tease">
+          Someone's a little too eager right now… 😏✨
+        </p>
+        <p class="note-sweet">
+          Alright alright, go ahead and open it then! 🎁👀
+        </p>
+      </div>
+
+      <div id="banana-box-zone" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <button class="hotspot-btn mystery-open-btn" data-hotspot="6" aria-label="Open the surprise">
+          <span class="pulse-ring"></span>
+          <span>🎁</span>
+          <span class="mini-lbl">Open me 🌚</span>
+        </button>
+        <span class="tap-instruction">✨ Tap the box to open… if you dare 😂</span>
+      </div>
+
+      <!-- After opening: CUTE BANANA REVEAL! -->
+      <div class="banana-reveal-panel" id="banana-reveal">
+        <div class="note-card">
+          <!-- Adorable Kawaii Banana SVG -->
+          <svg class="cute-banana-svg" width="142" height="142" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Banana body -->
+            <path d="M114 26C124 48 124 92 94 120C68 144 34 142 22 128C16 121 20 112 30 111C52 109 76 96 89 72C99 54 101 38 103 26C104 20 111 19 114 26Z" fill="#FFE05D" stroke="#D99B16" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Highlight -->
+            <path d="M107 40C111 62 105 90 83 110C68 123 48 127 36 124" stroke="#FFF4B5" stroke-width="5" stroke-linecap="round"/>
+            <!-- Stem -->
+            <path d="M106 23L110 12C111 9 116 10 115 14L112 24" stroke="#8C5A2B" stroke-width="5" stroke-linecap="round"/>
+            <!-- Cute eyes -->
+            <circle cx="80" cy="96" r="5" fill="#4A2331"/>
+            <circle cx="78.5" cy="94.5" r="1.7" fill="#FFFFFF"/>
+            <circle cx="96" cy="86" r="5" fill="#4A2331"/>
+            <circle cx="94.5" cy="84.5" r="1.7" fill="#FFFFFF"/>
+            <!-- Blushing cheeks -->
+            <ellipse cx="72" cy="103" rx="6" ry="3.6" fill="#FF8FA8" opacity="0.85"/>
+            <ellipse cx="104" cy="92" rx="6" ry="3.6" fill="#FF8FA8" opacity="0.85"/>
+            <!-- Cute smile -->
+            <path d="M84 96C87 100 92 98 94 94" stroke="#4A2331" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Tiny pink bow on top -->
+            <path d="M106 24C98 18 92 24 96 29C99 32 104 29 106 24Z" fill="#FF6B9D"/>
+            <path d="M108 24C116 18 122 24 118 29C115 32 110 29 108 24Z" fill="#FF6B9D"/>
+            <circle cx="107" cy="25" r="3.2" fill="#E34478"/>
+            <!-- Floating mini heart -->
+            <path d="M56 64C53.5 60 47 61 47 66C47 71 56 76 56 76C56 76 65 71 65 66C65 61 58.5 60 56 64Z" fill="#FF6B9D"/>
+          </svg>
+          <h2 class="note-title">TA-DA!! A Cute Banana!! 🍌💖</h2>
+          <p class="note-tease">
+            Hahahaha gotcha!! 😂 What were YOU thinking?! 🌚😏
+          </p>
+          <p class="note-sweet">
+            Okay okay, I love you—now tap below for your REAL New Year finale! 😘💕
+          </p>
+        </div>
+
+        <button class="hotspot-btn next-finale-btn" id="to-finale-btn">
+          <span class="pulse-ring"></span>
+          Open Your Real Finale 💖🥳
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 8 (index 7): GRAND FINALE + DANCING COUPLE + HUMAN SIGNATURE -->
+    <section class="stage" data-stage="7">
+      <div class="finale-card">
+        <div class="dance-floor">
+          <div class="dance-spotlight"></div>
+          <span class="dance-note n1">🎵</span>
+          <span class="dance-note n2">💖</span>
+          <span class="dance-note n3">✨</span>
+          <span class="dance-note n4">🎶</span>
+          <svg class="dancing-couple" id="dancing-couple" width="128" height="106" viewBox="0 0 128 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="himGrad" x1="34" y1="16" x2="62" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8A3E57"/>
+                <stop offset="100%" stop-color="#531F32"/>
+              </linearGradient>
+              <linearGradient id="herGrad" x1="66" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EB88A9"/>
+                <stop offset="100%" stop-color="#C24C74"/>
+              </linearGradient>
+            </defs>
+            <path d="M64 14C62.2 11.4 58 11.8 58 15C58 18.2 64 21.8 64 21.8C64 21.8 70 18.2 70 15C70 11.8 65.8 11.4 64 14Z" fill="#E35D88"/>
+            <circle cx="48" cy="24" r="9.5" fill="url(#himGrad)"/>
+            <path d="M36 46C36 39 41 35 48 35C55 35 60 39 60 47L58 72L62 98H54L50 75L44 98H36L40 71L36 46Z" fill="url(#himGrad)"/>
+            <path d="M56 42C63 39 68 33 72 28" stroke="#6B2B41" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M40 46C46 53 56 54 67 52" stroke="#6B2B41" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="77" cy="27" r="9" fill="url(#herGrad)"/>
+            <path d="M84 24C91 27 93 34 89 40" stroke="#C24C74" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M74 37C80 37 84 41 85 48L98 78C87 83 71 83 61 78L69 48C69 41 71 37 74 37Z" fill="url(#herGrad)"/>
+            <path d="M72 80L68 98" stroke="#B8456C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M81 80L87 96" stroke="#B8456C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M70 43C68 36 70 32 72 28" stroke="#D96B91" stroke-width="4" stroke-linecap="round"/>
+            <path d="M67 74C74 77 84 77 92 74" stroke="#FCE7A2" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/>
+          </svg>
+        </div>
+
+        <h1 class="finale-title">Happy New Year, My Love 🥳💖</h1>
+        <p class="finale-msg">
+          No more pranks, no more layers—just me, completely yours, today, all through this New Year, and always 💕🥂✨
+        </p>
+        <p class="finale-signoff">Forever yours (no returns or exchanges 😘),</p>
+
+        <div class="signature-wrap">
+          <div class="human-signature">Subhankar</div>
+          <svg class="signature-flourish" viewBox="0 0 180 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 13 C 52 5, 118 4, 168 10 C 145 14, 118 16, 102 15"/>
+          </svg>
+        </div>
+
+        <div class="finale-actions">
+          <button class="pill-btn primary" id="hearts-btn">Dance & Love Sparks 💃✨</button>
+          <button class="pill-btn" id="replay-btn">Wrap it again 🎁↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nudge-toast" id="nudge-toast"></div>
+
+  <script>
+    (function () {
+      const stages = Array.from(document.querySelectorAll('.stage'));
+      const dots = Array.from(document.querySelectorAll('.dot'));
+      const labelEl = document.getElementById('layer-label');
+      const toastEl = document.getElementById('nudge-toast');
+      const overlayEl = document.getElementById('transition-overlay');
+      const transHeart = document.getElementById('trans-heart');
+      const transKiss = document.getElementById('trans-kiss');
+      const transHands = document.getElementById('trans-hands');
+
+      const layerLabels = [
+        '🎁 For My Love 💖',
+        '💌 A Little Question 😏',
+        '💖 Just For You ✨',
+        '💋 My Resolution 💕',
+        '🤝 One Promise 🌙',
+        '🌚 Special Gift…',
+        '🍌 Surprise!! 😂',
+        '🥳 Happy New Year 💖'
+      ];
+
+      const wrongTapHints = [
+        'Not there 😉 tap the gold bow to open! 🎁',
+        'First answer my question (hint: only Yes works 😜💖)',
+        'Tap the 💋 clasp on the box to peek inside ✨',
+        'Tap the glowing 💖 heart in the middle!',
+        'Tap the glowing little box! 🎁✨',
+        'Pick Yes or No above 🌚😏',
+        'Tap the box to open it! 🎁🌚'
+      ];
+
+      let currentStage = 0;
+      let isTransitioning = false;
+      let subscriptionAccepted = false;
+      let subNoAttempts = 0;
+      let cheekyNoAttempts = 0;
+      let multiTapCount = 0;
+      let bananaOpened = false;
+      let toastTimer = null;
+
+      /* Ambient floating background hearts */
+      const bgHeartsEl = document.getElementById('bg-hearts');
+      const heartEmojis = ['💖', '💕', '✨', '💗', '💘', '🌸'];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.className = 'bg-heart';
+        span.textContent = heartEmojis[i % heartEmojis.length];
+        span.style.left = Math.random() * 96 + '%';
+        span.style.fontSize = (13 + Math.random() * 14) + 'px';
+        span.style.animationDuration = (9 + Math.random() * 10) + 's';
+        span.style.animationDelay = (-Math.random() * 14) + 's';
+        bgHeartsEl.appendChild(span);
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      function updateProgress(idx) {
+        labelEl.textContent = layerLabels[idx];
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+          d.classList.toggle('done', i < idx);
+        });
+      }
+
+      /* =========================================
+         ROMANTIC SONG (CUSTOM MP3 OR BUILT-IN MELODY)
+         ========================================= */
+      const customAudio = document.getElementById('custom-song');
+      const musicBtn = document.getElementById('music-btn');
+      const musicLabel = document.getElementById('music-label');
+      let audioCtx = null;
+      let melodyTimer = null;
+      let musicPlaying = false;
+      let useCustomMp3 = false;
+
+      customAudio.addEventListener('canplaythrough', () => { useCustomMp3 = true; }, { once: true });
+
+      const romanticNotes = [
+        523.25, 659.25, 783.99, 987.77, 783.99, 659.25,
+        440.00, 523.25, 659.25, 783.99, 659.25, 523.25,
+        349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+        392.00, 493.88, 587.33, 659.25, 587.33, 493.88
+      ];
+      let noteIdx = 0;
+
+      function playSoftNote(freq) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const overGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+        overGain.gain.setValueAtTime(0.025, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now); overtone.start(now);
+        osc.stop(now + 1.2); overtone.stop(now + 1.2);
+      }
+
+      function startSynthMelody() {
+        if (melodyTimer) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        playSoftNote(romanticNotes[noteIdx % romanticNotes.length]);
+        noteIdx++;
+        melodyTimer = setInterval(() => {
+          playSoftNote(romanticNotes[noteIdx % romanticNotes.length]);
+          noteIdx++;
+        }, 460);
+      }
+
+      function startMusic() {
+        if (musicPlaying) return;
+        musicPlaying = true;
+        musicBtn.classList.add('playing');
+        musicLabel.textContent = 'Song: On 🎵';
+
+        // Always try playing song.mp3 first (works reliably on iOS/Android tap);
+        // if song.mp3 isn't present or fails to load, fall back to the built-in melody.
+        customAudio.volume = 0.75;
+        const playPromise = customAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => { useCustomMp3 = true; })
+            .catch(() => {
+              useCustomMp3 = false;
+              if (musicPlaying) startSynthMelody();
+            });
+        } else {
+          startSynthMelody();
+        }
+      }
+
+      function stopMusic() {
+        musicPlaying = false;
+        musicBtn.classList.remove('playing');
+        musicLabel.textContent = 'Song: Off';
+        customAudio.pause();
+        if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
+      }
+
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (musicPlaying) stopMusic();
+        else startMusic();
+      });
+
+      /* =========================================
+         HELPER: MOVE A "NO" BUTTON TO RANDOM SPOT
+         ========================================= */
+      function moveButtonRandomly(noBtnEl, avoidBtnEl) {
+        noBtnEl.classList.add('runaway');
+        const btnW = noBtnEl.offsetWidth || 96;
+        const btnH = noBtnEl.offsetHeight || 44;
+        const pad = 20;
+        const minY = 76;
+        const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+        const maxY = Math.max(minY, window.innerHeight - btnH - 78);
+
+        const avoidRect = avoidBtnEl.getBoundingClientRect();
+        let rx = pad, ry = minY;
+        for (let tries = 0; tries < 16; tries++) {
+          rx = pad + Math.random() * (maxX - pad);
+          ry = minY + Math.random() * (maxY - minY);
+          const overlaps =
+            rx < avoidRect.right + 18 &&
+            rx + btnW > avoidRect.left - 18 &&
+            ry < avoidRect.bottom + 18 &&
+            ry + btnH > avoidRect.top - 18;
+          if (!overlaps) break;
+        }
+
+        noBtnEl.style.left = rx + 'px';
+        noBtnEl.style.top = ry + 'px';
+        noBtnEl.style.transform = `rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
+        spawnLoveSparks(rx + btnW / 2, ry + btnH / 2, 12, false);
+      }
+
+      /* =========================================
+         STAGE 1: SUBSCRIPTION RUNAWAY "NO"
+         ========================================= */
+      const subYesBtn = document.getElementById('sub-yes-btn');
+      const subNoBtn = document.getElementById('sub-no-btn');
+      const subRow = document.getElementById('sub-row');
+      const subPrompt = document.getElementById('sub-prompt');
+      const subAccepted = document.getElementById('sub-accepted');
+      const envelopeZone = document.getElementById('envelope-zone');
+
+      const subNoTeases = [
+        'Nice try 😏 "No" is not an option!',
+        'Haha missed me! 😜 Press Yes 💖',
+        'Error 404: Subscription cannot be cancelled 😂💕',
+        'You really thought I’d let you press No? 😘✨',
+        'Just press Yes already, My love! 💍💖'
+      ];
+
+      function dodgeSubNo(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (subscriptionAccepted) return;
+        subNoAttempts++;
+        showToast(subNoTeases[(subNoAttempts - 1) % subNoTeases.length]);
+        moveButtonRandomly(subNoBtn, subYesBtn);
+      }
+
+      subNoBtn.addEventListener('pointerdown', dodgeSubNo);
+      subNoBtn.addEventListener('click', dodgeSubNo);
+
+      subYesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (subscriptionAccepted) return;
+        subscriptionAccepted = true;
+        subNoBtn.style.display = 'none';
+        subRow.style.display = 'none';
+        subPrompt.style.display = 'none';
+        subAccepted.classList.add('show');
+        envelopeZone.classList.add('unlocked');
+        const r = subYesBtn.getBoundingClientRect();
+        spawnLoveSparks(r.left + r.width / 2, r.top + r.height / 2, 55, true);
+        showToast('Yay!! Best decision of the New Year 🥳💖');
+      });
+
+      /* =========================================
+         STAGE 5: CHEEKY "DO YOU WANNA SEE MY... 🌚"
+         ========================================= */
+      const cheekyYesBtn = document.getElementById('cheeky-yes-btn');
+      const cheekyNoBtn = document.getElementById('cheeky-no-btn');
+
+      const cheekyNoMsgs = [
+        'You don\'t love me 😢',
+        'You don\'t love me 🥺😢',
+        'Really?! You don\'t love me 😢💔',
+        'Press Yes!! You don\'t love me 😢'
+      ];
+
+      function dodgeCheekyNo(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (currentStage !== 5) return;
+        cheekyNoAttempts++;
+        showToast(cheekyNoMsgs[(cheekyNoAttempts - 1) % cheekyNoMsgs.length]);
+        moveButtonRandomly(cheekyNoBtn, cheekyYesBtn);
+      }
+
+      cheekyNoBtn.addEventListener('pointerdown', dodgeCheekyNo);
+      cheekyNoBtn.addEventListener('click', dodgeCheekyNo);
+
+      cheekyYesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isTransitioning || currentStage !== 5) return;
+        cheekyNoBtn.style.display = 'none';
+        const r = cheekyYesBtn.getBoundingClientRect();
+        spawnLoveSparks(r.left + r.width / 2, r.top + r.height / 2, 42, true);
+        goToStage(6, null);
+      });
+
+      /* =========================================
+         STAGE 6: "OH REALLY YOU CAN'T WAIT" -> CUTE BANANA
+         ========================================= */
+      const cantWaitCard = document.getElementById('cant-wait-card');
+      const bananaBoxZone = document.getElementById('banana-box-zone');
+      const bananaReveal = document.getElementById('banana-reveal');
+      const toFinaleBtn = document.getElementById('to-finale-btn');
+
+      function openCuteBanana(cx, cy) {
+        if (bananaOpened) return;
+        bananaOpened = true;
+        spawnLoveSparks(cx, cy, 65, true);
+        cantWaitCard.style.display = 'none';
+        bananaBoxZone.style.display = 'none';
+        bananaReveal.classList.add('show');
+        showToast('Hahaha gotcha!! 🍌😂💖');
+      }
+
+      toFinaleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isTransitioning || currentStage !== 6) return;
+        const r = toFinaleBtn.getBoundingClientRect();
+        spawnLoveSparks(r.left + r.width / 2, r.top + r.height / 2, 75, true);
+        goToStage(7, null);
+      });
+
+      /* =========================================
+         SPECIAL FULL-SCREEN TRANSITION RUNNER
+         ========================================= */
+      function playSpecialTransition(type, onDone) {
+        transHeart.classList.remove('active');
+        transKiss.classList.remove('active');
+        transHands.classList.remove('active');
+
+        const map = { heart: transHeart, kiss: transKiss, hands: transHands };
+        const chosen = map[type];
+        if (!chosen) { onDone(); return; }
+
+        // Restart CSS animations cleanly
+        chosen.classList.add('active');
+        void chosen.offsetWidth;
+        overlayEl.classList.add('show');
+
+        spawnLoveSparks(window.innerWidth * 0.5, window.innerHeight * 0.48, 60, true);
+
+        setTimeout(() => {
+          overlayEl.classList.remove('show');
+          setTimeout(() => {
+            chosen.classList.remove('active');
+            onDone();
+          }, 260);
+        }, 1220);
+      }
+
+      function goToStage(nextIdx, specialType) {
+        isTransitioning = true;
+        const prevIdx = currentStage;
+
+        const finishSwap = () => {
+          stages[prevIdx].classList.remove('active');
+          stages[prevIdx].classList.add('exiting');
+
+          setTimeout(() => {
+            stages[prevIdx].classList.remove('exiting');
+            currentStage = nextIdx;
+            stages[currentStage].classList.add('active');
+            updateProgress(currentStage);
+
+            if (currentStage === 7) triggerFinaleFireworks();
+            isTransitioning = false;
+          }, 220);
+        };
+
+        if (specialType) {
+          playSpecialTransition(specialType, finishSwap);
+        } else {
+          finishSwap();
+        }
+      }
+
+      /* =========================================
+         STAGE 3: FUNNY >5 TAPS GAG BEFORE OPENING
+         ========================================= */
+      const multiTapBadge = document.getElementById('multi-tap-badge');
+      const multiTapHint = document.getElementById('multi-tap-hint');
+      const multiTapBtn = document.getElementById('multi-tap-btn');
+
+      const funnyTapLines = [
+        'Oops, didn\'t open! Tap again 😜',
+        'Nope! Try tapping again 😂💖',
+        'Still locked… you gotta want it more! 😏',
+        'Almost there! Keep tapping 😘✨',
+        'Sooo close!! Just a little more 🙈💕',
+        'Haha okay okay! Now touch again to open for real 😘💖'
+      ];
+
+      function handleHotspot(idx, cx, cy) {
+        if (isTransitioning || idx !== currentStage) return;
+
+        // Stage 1 requires Yes first
+        if (idx === 1 && !subscriptionAccepted) return;
+
+        // Stage 3: Funny >5 taps (6 teasing taps, then 7th tap opens!)
+        if (idx === 3) {
+          if (multiTapCount < 6) {
+            multiTapCount++;
+            spawnLoveSparks(cx, cy, 16, true);
+            const msg = funnyTapLines[multiTapCount - 1];
+            showToast(msg);
+            multiTapBadge.textContent = multiTapCount < 6
+              ? `Tap ${multiTapCount}… nope! 😜`
+              : `Okay okay! Touch once more to open 💖`;
+            multiTapBadge.classList.add('show');
+
+            if (multiTapCount === 6) {
+              multiTapHint.textContent = '💖 Touch again to open for real! ✨';
+            }
+
+            multiTapBtn.classList.remove('hint-shake');
+            void multiTapBtn.offsetWidth;
+            multiTapBtn.classList.add('hint-shake');
+            return;
+          }
+        }
+
+        // Stage 6: Open cute banana!
+        if (idx === 6) {
+          openCuteBanana(cx, cy);
+          return;
+        }
+
+        isTransitioning = true;
+        if (idx === 0 && !musicPlaying) startMusic();
+
+        spawnLoveSparks(cx, cy, 42, true);
+
+        const animTargets = {
+          0: { el: document.getElementById('gift-scene'), cls: 'unwrapping' },
+          1: { el: document.getElementById('envelope-wrap'), cls: 'opening' },
+          2: { el: document.getElementById('keepsake-wrap'), cls: 'opening' },
+          3: { el: document.getElementById('gold-note-wrap'), cls: 'opening' },
+          4: { el: document.getElementById('velvet-box-wrap'), cls: 'opening' }
+        };
+
+        const anim = animTargets[idx];
+        if (anim && anim.el) anim.el.classList.add(anim.cls);
+
+        // Exact requested transitions:
+        // -> Page 3 (idx 1 -> 2): BIG HEART
+        // -> Page 4 (idx 2 -> 3): BIG KISS
+        // -> Page 5 (idx 3 -> 4): HAND HOLDING
+        const specialMap = {
+          1: 'heart',
+          2: 'kiss',
+          3: 'hands'
+        };
+
+        setTimeout(() => {
+          goToStage(idx + 1, specialMap[idx] || null);
+        }, 460);
+      }
+
+      document.querySelectorAll('[data-hotspot]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute('data-hotspot'));
+          const rect = btn.getBoundingClientRect();
+          handleHotspot(idx, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+      });
+
+      // Clicking outside the active hotspot NEVER advances
+      document.addEventListener('click', (e) => {
+        if (isTransitioning || currentStage >= 7) return;
+        if (e.target.closest('[data-hotspot], button')) return;
+
+        spawnLoveSparks(e.clientX, e.clientY, 10, false);
+
+        if (currentStage === 1 && subscriptionAccepted) {
+          showToast('Tap the 💌 seal on the envelope to open! ✨');
+        } else if (currentStage === 6 && bananaOpened) {
+          showToast('Tap the button below for your real finale! 💖');
+        } else {
+          showToast(wrongTapHints[currentStage] || 'Tap the glowing spot! ✨');
+        }
+
+        const activeTarget =
+          currentStage === 1 && !subscriptionAccepted ? subYesBtn :
+          currentStage === 5 ? cheekyYesBtn :
+          currentStage === 6 && bananaOpened ? toFinaleBtn :
+          document.querySelector(`[data-hotspot="${currentStage}"]`);
+
+        if (activeTarget) {
+          activeTarget.classList.remove('hint-shake');
+          void activeTarget.offsetWidth;
+          activeTarget.classList.add('hint-shake');
+        }
+      });
+
+      /* =========================================
+         FINALE DANCING, FIREWORKS & REPLAY
+         ========================================= */
+      const dancingCouple = document.getElementById('dancing-couple');
+      let finaleInterval = null;
+
+      function triggerFinaleFireworks() {
+        spawnLoveSparks(window.innerWidth * 0.5, window.innerHeight * 0.38, 85, true);
+        setTimeout(() => spawnLoveSparks(window.innerWidth * 0.25, window.innerHeight * 0.3, 45, true), 450);
+        setTimeout(() => spawnLoveSparks(window.innerWidth * 0.75, window.innerHeight * 0.3, 45, true), 850);
+
+        clearInterval(finaleInterval);
+        finaleInterval = setInterval(() => {
+          if (currentStage !== 7) { clearInterval(finaleInterval); return; }
+          const fx = window.innerWidth * (0.2 + Math.random() * 0.6);
+          const fy = window.innerHeight * (0.18 + Math.random() * 0.32);
+          spawnLoveSparks(fx, fy, 26, true);
+        }, 2300);
+      }
+
+      document.getElementById('hearts-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dancingCouple.classList.remove('party-spin');
+        void dancingCouple.offsetWidth;
+        dancingCouple.classList.add('party-spin');
+        spawnLoveSparks(window.innerWidth * 0.5, window.innerHeight * 0.35, 75, true);
+      });
+
+      document.getElementById('replay-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isTransitioning) return;
+        clearInterval(finaleInterval);
+
+        // Reset all animations & interactive states
+        document.getElementById('gift-scene').classList.remove('unwrapping');
+        document.getElementById('envelope-wrap').classList.remove('opening');
+        document.getElementById('keepsake-wrap').classList.remove('opening');
+        document.getElementById('gold-note-wrap').classList.remove('opening');
+        document.getElementById('velvet-box-wrap').classList.remove('opening');
+
+        subscriptionAccepted = false;
+        subNoAttempts = 0;
+        subNoBtn.style.display = '';
+        subNoBtn.classList.remove('runaway');
+        subNoBtn.style.left = ''; subNoBtn.style.top = ''; subNoBtn.style.transform = '';
+        subRow.style.display = 'flex';
+        subPrompt.style.display = '';
+        subAccepted.classList.remove('show');
+        envelopeZone.classList.remove('unlocked');
+
+        multiTapCount = 0;
+        multiTapBadge.classList.remove('show');
+        multiTapBadge.textContent = '';
+        multiTapHint.textContent = '✨ Tap the glowing heart to open 💕';
+
+        cheekyNoAttempts = 0;
+        cheekyNoBtn.style.display = '';
+        cheekyNoBtn.classList.remove('runaway');
+        cheekyNoBtn.style.left = ''; cheekyNoBtn.style.top = ''; cheekyNoBtn.style.transform = '';
+
+        bananaOpened = false;
+        cantWaitCard.style.display = '';
+        bananaBoxZone.style.display = 'flex';
+        bananaReveal.classList.remove('show');
+
+        stages[currentStage].classList.remove('active');
+        currentStage = 0;
+        stages[0].classList.add('active');
+        updateProgress(0);
+      });
+
+      /* =========================================
+         LOVE SPARKS, STARBURSTS & HEARTS CANVAS
+         ========================================= */
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const ambient = Array.from({ length: 42 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.4 + 0.9,
+        vy: -(Math.random() * 0.32 + 0.1),
+        vx: (Math.random() - 0.5) * 0.2,
+        alpha: Math.random() * 0.6 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        isPink: Math.random() < 0.45
+      }));
+
+      const sparks = [];
+
+      function spawnLoveSparks(x, y, count, includeHearts) {
+        const colors = ['#ff6b9d', '#f6df9e', '#d6a954', '#ff9ec0', '#e35d88', '#fff4cc'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 1.6;
+          const kindRoll = Math.random();
+          let kind = 'spark';
+          if (includeHearts && kindRoll < 0.48) kind = 'heart';
+          else if (kindRoll < 0.78) kind = 'star';
+
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.7,
+            size: kind === 'heart' ? Math.random() * 8 + 5 : Math.random() * 6 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.01,
+            kind,
+            rot: Math.random() * Math.PI
+          });
+        }
+      }
+
+      function drawHeart(x, y, size, color, alpha, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.6;
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.15, s * 0.85, 0, s * 1.5);
+        ctx.bezierCurveTo(s * 1.15, s * 0.85, s, -s * 0.4, 0, s * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStarSpark(x, y, size, color, alpha, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(a) * size, Math.sin(a) * size);
+          ctx.lineTo(Math.cos(a + Math.PI / 4) * (size * 0.28), Math.sin(a + Math.PI / 4) * (size * 0.28));
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (const p of ambient) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.03;
+          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+          if (p.x < -10) p.x = W + 10;
+          if (p.x > W + 10) p.x = -10;
+
+          const a = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.isPink
+            ? `rgba(235, 110, 154, ${a})`
+            : `rgba(214, 169, 84, ${a})`;
+          ctx.fill();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.075;
+          s.vx *= 0.985;
+          s.alpha -= s.decay;
+          s.rot += 0.045;
+
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+
+          if (s.kind === 'heart') drawHeart(s.x, s.y, s.size, s.color, s.alpha, s.rot);
+          else if (s.kind === 'star') drawStarSpark(s.x, s.y, s.size, s.color, s.alpha, s.rot);
+          else {
+            ctx.save();
+            ctx.globalAlpha = s.alpha;
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
